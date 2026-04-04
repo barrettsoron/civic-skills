@@ -9,21 +9,20 @@
 
 ### Find representatives by postal code
 
+**Use the `/postcodes/` endpoint** — it reliably returns all representatives, boundaries, and coordinates for a postal code in a single call. The `/representatives/?postal_code=` endpoint has known pagination issues that can return unrelated results.
+
 ```
-GET /representatives/?postal_code=V5K1A1
+GET /postcodes/V6G2A6/
 ```
 
-Returns elected officials at all levels of government for that postal code. The response includes name, party, email, phone, and the boundary they represent.
+Returns federal MP, provincial MLA, municipal councillors and mayor, riding names, and lat/long — all in one response. Postal code must be 6 characters, no space.
 
-**Important:** The `sets` parameter filters by government level:
+**Important:** The `sets` parameter on the `/representatives/` endpoint filters by government level, but should not be relied on for postal code lookups:
 - `sets=house-of-commons` — federal MPs only
-- `sets=ontario-legislature` — Ontario MPPs
-- `sets=toronto-city-council` — Toronto councillors
+- `sets=bc-legislature` — BC MLAs
 - Omit `sets` to get all levels
 
-```
-GET /representatives/?postal_code=V5K1A1&sets=house-of-commons
-```
+Use `sets` only when querying `/representatives/` by name or boundary, not by postal code.
 
 ### Find electoral boundaries
 
@@ -75,15 +74,11 @@ GET /representatives/?last_name=Singh&sets=house-of-commons
 
 ## Common patterns
 
-**"Who is my MP?"**
+**"Who is my MP?" / "Who are all my elected representatives?"**
 ```
-GET /representatives/?postal_code={POSTAL_CODE}&sets=house-of-commons
+GET /postcodes/{POSTAL_CODE}/
 ```
-
-**"Who are all my elected representatives?"**
-```
-GET /representatives/?postal_code={POSTAL_CODE}
-```
+Returns MP, MLA, mayor, and councillors in one call. Parse the response for `elected_office: "MP"` to isolate the federal representative.
 
 **"What riding am I in?"**
 ```
@@ -92,7 +87,8 @@ GET /boundaries/federal-electoral-districts/?contains={LAT},{LNG}
 
 ## Gotchas
 
-- Postal codes should have no space, or with a space — both work: `V5K1A1` or `V5K 1A1`
+- Always use the `/postcodes/{CODE}/` endpoint for postal code lookups — no space in the code (e.g., `V6G2A6` not `V6G 2A6`). The `/representatives/?postal_code=` endpoint has pagination issues and may return unrelated results.
+- Postal codes must be 6 characters — FSAs (3-character codes like `V6A`) will not return useful results.
 - Some municipalities are not covered — coverage is best for federal and major provincial bodies
 - The `sets` slug for provincial bodies uses the province name (e.g., `bc-legislature`, `alberta-legislature`)
 - Data for new boundaries after redistribution may lag a few months
