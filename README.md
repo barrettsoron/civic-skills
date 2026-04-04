@@ -1,5 +1,7 @@
 # Civic Skills
 
+> **Work in progress.** This project is under active development. Some features are incomplete and endpoints are still being tested. Not yet recommended for production use — contributions and bug reports welcome.
+
 Agent skills for public data, news, and Canadian civic information — built on the [Agent Skills open format](https://agentskills.io/home).
 
 Public data is a civic right. These skills make it accessible through plain language, without needing to know SQL, APIs, or data science. The intended audience is journalists, researchers, advocates, public servants, students, and anyone curious about how power works.
