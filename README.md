@@ -1,5 +1,7 @@
 # Civic Skills
 
+> **Early days.** This project is new and actively looking for contributors. Most API endpoints haven't been tested against real use cases yet, several integrations are still being built, and the scope is wide open. If you work with civic data and want to help build something useful — this is the right moment to get involved.
+
 Agent skills for public data, news, and Canadian civic information — built on the [Agent Skills open format](https://agentskills.io/home).
 
 Public data is a civic right. These skills make it accessible through plain language, without needing to know SQL, APIs, or data science. The intended audience is journalists, researchers, advocates, public servants, students, and anyone curious about how power works.
@@ -56,9 +58,20 @@ Search and analyse news coverage across The Guardian, GDELT, CBC, and The Tyee.
 
 [Read more →](news-analysis/README.md)
 
-## Contributing
+## Get involved
 
-Pull requests welcome. To add a new API to an existing skill, add a reference file under `references/` and update the operation router in `SKILL.md`. To propose a new skill, open an issue first.
+This project is just getting started and the most useful thing you can do right now is use it and tell us what breaks. The codebase is small and the structure is straightforward — it's a good time to contribute before conventions calcify.
+
+**What's most needed right now:**
+
+- **Test a skill against a real use case** — most API endpoints haven't been verified in the wild. If something works (or doesn't), open an issue.
+- **Add a reference file** — if you know a Canadian public data source that belongs here, add it under `references/` and update the operation router in `SKILL.md`.
+- **Propose a new skill** — open an issue with the data source, intended audience, and a few example prompts before writing code.
+- **Fix documentation** — unclear install steps, missing examples, outdated endpoints. PRs welcome without an issue.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for format conventions and the PR checklist. If you're not sure where to start, check the [open issues](https://github.com/barrettsoron/civic-skills/issues) or open one describing what you'd like to work on.
+
+This project has a [Code of Conduct](CODE_OF_CONDUCT.md). The short version: good faith, plain language, no surveillance tools.
 
 ---
 
